@@ -1,0 +1,221 @@
+/* Card Base Styles */
+.card {
+    width: 300px;
+    height: 450px;
+    position: relative;
+    background: linear-gradient(135deg, #2D1B69 0%, #1a1a2e 100%);
+    border-radius: 15px;
+    padding: 15px;
+    box-sizing: border-box;
+    color: #fff;
+    font-family: 'Cinzel Decorative', serif;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Elements */
+.card-border {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border: 2px solid #FFD700;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.card-name {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 24px;
+    color: #FFD700;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+    z-index: 2;
+}
+
+.card-image {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    height: 60%;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.card-description {
+    position: absolute;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-size: 14px;
+    color: #fff;
+    padding: 0 20px;
+    font-family: Arial, sans-serif;
+}
+
+.card-number {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    font-size: 18px;
+    color: #FFD700;
+}
+
+/* Crypto Symbols */
+.crypto-symbols {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.crypto-symbol {
+    position: absolute;
+    font-size: 12px;
+    color: #FFD700;
+    opacity: 0.5;
+}
+
+/* Card Variations */
+.card.fomo-fool {
+    background: linear-gradient(135deg, #FF6B00 0%, #2D1B69 100%);
+}
+
+.card.gas-fee-magician {
+    background: linear-gradient(135deg, #627EEA 0%, #2D1B69 100%);
+}
+
+.card.shill-priestess {
+    background: linear-gradient(135deg, #FF69B4 0%, #2D1B69 100%);
+}
+
+.card.rugged-emperor {
+    background: linear-gradient(135deg, #FF0000 0%, #2D1B69 100%);
+}
+
+.card.moonboy-mirage {
+    background: linear-gradient(135deg, #C0C0C0 0%, #2D1B69 100%);
+}
+
+.card.hodl-hermit {
+    background: linear-gradient(135deg, #00FF00 0%, #2D1B69 100%);
+}
+
+.card.pump-dump-wheel {
+    background: linear-gradient(135deg, #FFD700 0%, #2D1B69 100%);
+}
+
+.card.rugpull-tower {
+    background: linear-gradient(135deg, #800000 0%, #2D1B69 100%);
+}
+
+.card.jeet-devil {
+    background: linear-gradient(135deg, #FF4500 0%, #2D1B69 100%);
+}
+
+.card.diamond-hand-star {
+    background: linear-gradient(135deg, #B9F2FF 0%, #2D1B69 100%);
+}
+
+/* Card States */
+.card.selected {
+    border: 3px solid #00FF00;
+    box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+}
+
+.card.disabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+/* Card Animations */
+@keyframes glow {
+    0% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+    50% { box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); }
+    100% { box-shadow: 0 0 5px rgba(255, 215, 0, 0.5); }
+}
+
+.card:hover .card-border {
+    animation: glow 2s infinite;
+}
+
+.nft-card .nft-placard {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.nft-card .nft-placard img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    font-size: 1.4em;
+}
+
+.nft-card .nft-details {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    color: #fff;
+    border-radius: 0 0 10px 10px;
+    font-size: 1.2em;
+}
+
+.nft-card .nft-details p {
+    margin: 5px 0;
+    font-size: 1.2em;
+}
+
+.nft-card .explorer-links {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+.nft-card .view-nft-link {
+    color: #ffd700;
+    text-decoration: none;
+    font-size: 1.1em;
+    transition: color 0.3s ease;
+}
+
+.nft-card .view-nft-link:hover {
+    color: #ffa500;
+    text-decoration: underline;
+}
+
+.nft-card .nft-placard .twist-text {
+    font-size: 2em;
+    font-weight: bold;
+    color: #ffd700;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+} 

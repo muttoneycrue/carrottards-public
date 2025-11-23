@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CarrotTards - Crypto Fortune Reading</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Almendra:ital,wght@0,400;0,700;1,400;1,700&family=IM+Fell+English:ital@0;1&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400&family=MedievalSharp&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+  
+  <!-- Card Styles -->
+  <link rel="stylesheet" href="assets/cards/card-styles.css">
+  
+  <!-- Main Styles -->
+  <link rel="stylesheet" href="css/styles.css">
+  
+  <!-- Web3 Dependencies -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+  <script>
+    // Wait for ethers to be loaded
+    window.addEventListener('load', function() {
+      if (typeof ethers === 'undefined') {
+        console.error('ethers.js failed to load');
+        return;
+      }
+      // Make ethers available globally
+      window.ethers = ethers;
+      console.log('ethers.js loaded successfully');
+    });
+  </script>
+  
+  <!-- Application Scripts -->
+  <script src="js/env.js"></script>
+  <script type="module" src="js/reading.js"></script>
+
+  <style>
+    /* Base Styles */
+    :root {
+      --primary-color: #D4AF37;  /* Classic gold */
+      --primary-hover: #BFA22E;  /* Darker gold for hover states */
+      --bg-color: #1b1a1a;
+      --text-color: #f2e8c9;
+      --border-color: #3c2f2f;
+      --card-bg: rgba(42, 37, 37, 0.9);
+      --overlay-bg: rgba(0, 0, 0, 0.7);
+      --reading-color: #4A2C2A;
+      --accent-color: #ff6b6b;  /* Add accent color for NFT collection */
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Almendra', serif;
+      background: var(--bg-color) url('https://www.transparenttextures.com/patterns/parchment.png') repeat;
+      color: var(--text-color);
+    }
+
+    /* Typography */
+    h1, h2, h3 {
+      font-family: 'Almendra', serif;
+      text-transform: none;
+    }
+
+    /* Layout Components */
+    .site-header {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      background-color: var(--bg-color);
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .site-header h1 {
+      font-family: 'Almendra', serif;
+      font-size: 3rem;
+      letter-spacing: 1px;
+      color: var(--primary-color);
+      margin: 0;
+      text-transform: none;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .site-header p {
+      font-family: 'Almendra', serif;
+      font-style: italic;
+      color: #ccc;
+      margin: 0.5rem 0 0;
+      font-size: 1.2rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      background: url('https://images.unsplash.com/photo-1639762681057-408e52192e55') center/cover no-repeat;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1rem 0;
+    }
+
+    .hero-overlay {
+      background-color: var(--overlay-bg);
+      padding: 1.5rem;
+      text-align: center;
+      border: 1px solid var(--primary-color);
+      max-width: 90%;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-overlay h2 {
+      font-family: 'Almendra', serif;
+      font-size: 2.2rem;
+      color: var(--text-color);
+      margin: 0 0 1rem;
+      text-transform: none;
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .hero-overlay p {
+      font-family: 'Almendra', serif;
+      font-size: 1.2rem;
+    }
+
+    /* Cards Section */
+    .all-cards {
+      text-align: center;
+      padding: 1rem;
+      background-color: var(--overlay-bg);
+      border: 1px solid var(--primary-color);
+      max-width: 90%;
+    }
+
+    .all-cards h2 {
+      font-size: 1.5rem;
+      color: var(--primary-color);
+      margin: 0 0 1rem;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1.5rem;
+      padding: 1.5rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card-preview {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 2/3;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .card-preview:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    }
+
+    .card-preview.selected {
+      border: 4px solid var(--primary-color);
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.7),
+                  inset 0 0 20px rgba(212, 175, 55, 0.3);
+      transform: translateY(-10px) scale(1.05);
+      z-index: 10;
+    }
+
+    .card-preview.selected:hover {
+      transform: translateY(-15px) scale(1.08);
+      box-shadow: 0 0 40px rgba(212, 175, 55, 0.9),
+                  inset 0 0 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .card-preview .card-image {
+      width: 100%;
+      height: 100%;
+      position: relative;
+    }
+
+    .card-preview .card-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .card-preview .card-name {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 1rem;
+      background: none;
+      color: transparent;
+      font-size: 1rem;
+      text-align: center;
+      z-index: 2;
+      font-family: 'Almendra', serif;
+      font-weight: 600;
+    }
+
+    .card-preview .card-description {
+      display: none;
+    }
+
+    /* Buttons */
+    .cta-button {
+      padding: 0.75rem 2rem;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      border: 2px solid var(--primary-color);
+      cursor: pointer;
+      font-family: 'Almendra', serif;
+      font-size: 1.2rem;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      border-color: var(--primary-hover);
+    }
+
+    .cta-button:disabled {
+      background-color: #666;
+      border-color: #999;
+      cursor: not-allowed;
+    }
+
+    .wallet-button {
+      padding: 0.5rem 1rem;
+      background-color: var(--primary-color);
+      color: var(--bg-color);
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'Almendra', serif;
+      font-size: 1.2rem;
+      transition: background-color 0.3s ease;
+    }
+
+    .wallet-button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .wallet-button.disconnected {
+      background-color: var(--primary-color);
+    }
+
+    .wallet-button.connected {
+      background-color: #4CAF50;
+    }
+
+    .wallet-button.connected:hover {
+      background-color: #45a049;
+    }
+
+    /* Selected Cards Section */
+    .selected-cards-section {
+      text-align: center;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 1200px;
+      background-color: var(--card-bg);
+      border: 2px solid var(--primary-color);
+      border-radius: 15px;
+      clear: both;
+    }
+
+    .selected-cards-section h2 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+    }
+
+    .selected-cards-container {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+
+    .selected-cards-container .card-preview {
+      width: 250px;
+      transform: none;
+    }
+
+    .selected-cards-container .card-preview:hover {
+      transform: translateY(-5px) scale(1.02);
+    }
+
+    /* NFT Display Section */
+    .nft-display {
+      text-align: center;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 1200px;
+      clear: both;
+    }
+
+    .mint-success {
+      background-color: var(--card-bg);
+      border: 2px solid var(--primary-color);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem auto;
+      max-width: 800px;
+    }
+
+    .mint-success h3 {
+      color: var(--primary-color);
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+    }
+
+    .nft-placard {
+      position: relative;
+      width: 400px;
+      height: 600px;
+      margin: 2rem auto;
+    }
+
+    .nft-placard img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .reading-text {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 63.18%;
+      text-align: center;
+      color: #4A2C2A;
+      font-family: 'Almendra', serif;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      text-shadow: none;
+      padding: 0.5rem;
+      background: none;
+      border-radius: 3px;
+      font-weight: 700;
+      max-height: 35%;
+      overflow: hidden;
+    }
+
+    .card-reading {
+      margin-bottom: 0.5rem;
+    }
+
+    .twist-text {
+      font-style: italic;
+      color: #4A2C2A;
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+      display: block;
+      font-family: 'Crimson Pro', serif;
+      line-height: 1.5;
+      letter-spacing: 0.3px;
+      font-weight: 500;
+    }
+
+    .view-nft-link {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .view-nft-link:hover {
+      text-decoration: underline;
+    }
+
+    .nft-details {
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .error-message {
+      color: #ff4444;
+      background-color: rgba(255, 68, 68, 0.1);
+      padding: 1rem;
+      border-radius: 5px;
+      margin-top: 1rem;
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bg-color);
+      text-align: center;
+      padding: 1.5rem;
+      border-top: 1px solid var(--border-color);
+      font-size: 0.9rem;
+      color: #a89d8b;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+      .card-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        padding: 1rem;
+      }
+
+      .nft-placard {
+        width: 350px;
+        height: 525px;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .site-header h1 {
+        font-size: 2.5rem;
+      }
+
+      .hero-overlay h2 {
+        font-size: 2rem;
+      }
+
+      .selected-cards-container {
+        gap: 1.5rem;
+      }
+
+      .selected-cards-container .card-preview {
+        width: 200px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.8rem;
+      }
+
+      .site-header h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-overlay h2 {
+        font-size: 1.8rem;
+      }
+
+      .hero-overlay p {
+        font-size: 1.1rem;
+      }
+
+      .nft-placard {
+        width: 300px;
+        height: 450px;
+      }
+
+      .reading-text {
+        font-size: 1rem;
+        width: 70%;
+      }
+
+      .selected-cards-section {
+        padding: 1.5rem;
+      }
+
+      .selected-cards-container {
+        gap: 1rem;
+      }
+
+      .selected-cards-container .card-preview {
+        width: 180px;
+      }
+
+      .cta-button {
+        padding: 0.6rem 1.5rem;
+        font-size: 1.1rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .card-grid {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+        margin: 0 auto;
+      }
+
+      .site-header h1 {
+        font-size: 2rem;
+      }
+
+      .site-header p {
+        font-size: 1rem;
+      }
+
+      .hero-overlay h2 {
+        font-size: 1.6rem;
+      }
+
+      .hero-overlay p {
+        font-size: 1rem;
+      }
+
+      .nft-placard {
+        width: 280px;
+        height: 420px;
+      }
+
+      .reading-text {
+        font-size: 0.9rem;
+        width: 75%;
+      }
+
+      .selected-cards-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .selected-cards-container .card-preview {
+        width: 220px;
+        margin-bottom: 1rem;
+      }
+
+      .wallet-button {
+        padding: 0.4rem 0.8rem;
+        font-size: 1rem;
+      }
+
+      .cta-button {
+        padding: 0.5rem 1.2rem;
+        font-size: 1rem;
+      }
+
+      .mint-success {
+        padding: 1.5rem;
+      }
+
+      .mint-success h3 {
+        font-size: 1.4rem;
+      }
+    }
+
+    /* Add smooth transitions for responsive changes */
+    .card-grid, .nft-placard, .reading-text, .selected-cards-container {
+      transition: all 0.3s ease;
+    }
+
+    /* Transaction Status Message */
+    .status-message {
+      position: fixed;
+      right: 20px;
+      padding: 1rem;
+      border-radius: 5px;
+      background: var(--card-bg);
+      color: var(--text-color);
+      border: 2px solid var(--primary-color);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-width: 300px;
+      max-width: 400px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.3s ease-out;
+      transition: top 0.3s ease-out;
+      font-family: 'Almendra', serif;
+    }
+
+    .status-message .status-content {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .status-message .status-icon {
+      font-size: 1.2rem;
+    }
+
+    .status-message .status-close {
+      background: none;
+      border: none;
+      color: var(--text-color);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 0 0.5rem;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    .status-message .status-close:hover {
+      opacity: 1;
+    }
+  </style>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+  <header class="site-header">
+    <h1>CarrotTards</h1>
+    <p>Your Crypto Fortune Reading</p>
+  </header>
+
+  <div class="wallet-section">
+    <button id="connectWallet" class="wallet-button disconnected">Connect Wallet</button>
+    <button id="updatePlacardTemplate" class="admin-button" style="display: none;">Update Placard Template</button>
+    <div id="walletStatus">Wallet not connected</div>
+    <button id="setAuthorizedFrontend" style="display: none;">Set as Authorized Frontend</button>
+  </div>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <h2>Discover Your Crypto Fate</h2>
+      <p>Select two cards to reveal your fortune</p>
+    </div>
+    <div class="all-cards">
+      <h2>All Cards</h2>
+      <div class="card-grid">
+        <!-- Cards will be loaded dynamically -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Cards Section -->
+  <div class="selected-cards-section">
+    <h2>Your Selected Cards</h2>
+    <div id="selectedCards" class="selected-cards-container"></div>
+    <button id="mintNFT" class="cta-button" disabled>Mint as NFT</button>
+  </div>
+
+  <!-- NFT Display Section -->
+  <div class="nft-display">
+    <!-- Success message will be inserted here -->
+  </div>
+
+  <!-- User's NFT Collection -->
+  <div id="userNFTs" class="user-nfts">
+    <div class="nft-header">
+      <h3>Your NFT Collection</h3>
+      <button id="refreshNFTs" class="refresh-button" title="Refresh your NFT collection">
+        <span>🔄</span> Refresh
+      </button>
+    </div>
+    <!-- NFTs will be loaded here -->
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© 2025 CarrotTards. Your crypto fortune awaits.</p>
+  </footer>
+
+  <div class="container">
+    <h1>CarrotTards Oracle</h1>
+    <div id="network-info" class="network-info">
+      <p>Please connect to MEGA Testnet</p>
+      <p>Network ID: 6342</p>
+      <p>RPC URL: https://carrot.megaeth.com/rpc</p>
+      <p>Block Explorer: https://megaexplorer.xyz</p>
+    </div>
+    <div id="wallet-info" class="wallet-info"></div>
+    <div id="mint-section" class="mint-section" style="display: none;">
+
+  <script type="module">
+    import { updatePlacardTemplate } from './js/updatePlacardTemplate.js';
+    
+    // Initialize update placard template button
+    const updatePlacardBtn = document.getElementById('updatePlacardTemplate');
+    if (updatePlacardBtn) {
+        updatePlacardBtn.onclick = async () => {
+            try {
+                updatePlacardBtn.disabled = true;
+                updatePlacardBtn.textContent = 'Updating...';
+                await updatePlacardTemplate();
+                updatePlacardBtn.textContent = 'Update Successful!';
+            } catch (error) {
+                console.error('Error updating placard template:', error);
+                updatePlacardBtn.textContent = 'Update Failed';
+            } finally {
+                setTimeout(() => {
+                    updatePlacardBtn.disabled = false;
+                    updatePlacardBtn.textContent = 'Update Placard Template';
+                }, 3000);
+            }
+        };
+    }
+  </script>
+</body>
+</html>

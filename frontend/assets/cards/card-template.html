@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarrotTards Card Template</title>
+    <style>
+        .card {
+            width: 300px;
+            height: 450px;
+            position: relative;
+            background: linear-gradient(135deg, #2D1B69 0%, #1a1a2e 100%);
+            border-radius: 15px;
+            padding: 15px;
+            box-sizing: border-box;
+            color: #fff;
+            font-family: 'Cinzel Decorative', serif;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-border {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 2px solid #FFD700;
+            border-radius: 15px;
+            pointer-events: none;
+        }
+
+        .card-name {
+            position: absolute;
+            top: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 24px;
+            color: #FFD700;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+            z-index: 2;
+        }
+
+        .card-image {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 60%;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .card-description {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 14px;
+            color: #fff;
+            padding: 0 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        .card-number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 18px;
+            color: #FFD700;
+        }
+
+        /* Crypto symbols in border */
+        .crypto-symbols {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+
+        .crypto-symbol {
+            position: absolute;
+            font-size: 12px;
+            color: #FFD700;
+            opacity: 0.5;
+        }
+
+        /* Example positions for crypto symbols */
+        .crypto-symbol:nth-child(1) { top: 5px; left: 50%; }
+        .crypto-symbol:nth-child(2) { top: 50%; left: 5px; }
+        .crypto-symbol:nth-child(3) { top: 50%; right: 5px; }
+        .crypto-symbol:nth-child(4) { bottom: 5px; left: 50%; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="card-border"></div>
+        <div class="card-number">I</div>
+        <div class="card-name">The FOMO Fool</div>
+        <div class="card-image">
+            <!-- Place your character image here -->
+            <img src="character.png" alt="Card Character" style="max-width: 100%; max-height: 100%;">
+        </div>
+        <div class="card-description">
+            A character with wide eyes, running towards a cliff edge with a "BUY NOW" sign
+        </div>
+        <div class="crypto-symbols">
+            <div class="crypto-symbol">₿</div>
+            <div class="crypto-symbol">Ξ</div>
+            <div class="crypto-symbol">$</div>
+            <div class="crypto-symbol">₿</div>
+        </div>
+    </div>
+</body>
+</html> 
